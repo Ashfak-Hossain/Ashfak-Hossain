@@ -1,6 +1,6 @@
 <!--
   Every image on this page is generated.
-  Static (banner, project cards, toolbox): assets/src/build.mjs → assets/*.svg
+  Static (banner, toolbox): assets/src/build.mjs → assets/*.svg
   Live (status board, GitHub, Codeforces): .github/workflows/live.yml, hourly → the `output` branch
 -->
 
@@ -23,19 +23,13 @@
   Each project below proves one guarantee with a test or a load test, not an adjective.
 </p>
 
-## Featured work
+## Projects
 
-<a href="https://github.com/Ashfak-Hossain/EchoAndAura">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/card-echoandaura-dark.svg">
-    <img alt="EchoAndAura: ticketing for a live-events company in Dhaka. In a load test 200 buyers raced for 100 seats: 100 held, 100 sold out, 0 errors, 0 oversold. The door scanner keeps admitting from a hashed offline list when the signal drops, then syncs the queued scans." src="assets/card-echoandaura-light.svg" width="100%">
-  </picture>
-</a>
-
-<p align="center">
-  <a href="https://github.com/Ashfak-Hossain/shortn"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-shortn-dark.svg"><img alt="shortn: a distributed URL shortener in Go. Redirect p99 went from 172 ms to 11 ms under the same load after adding nginx upstream keepalive." src="assets/card-shortn-light.svg" width="49%"></picture></a>
-  <a href="https://github.com/Ashfak-Hossain/noOverlap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-nooverlap-dark.svg"><img alt="noOverlap: double-booking made impossible by a PostgreSQL exclusion constraint. 100 concurrent holds on one slot: one 201, ninety-nine 409s." src="assets/card-nooverlap-light.svg" width="49%"></picture></a>
-</p>
+| | Guarantee | Proof |
+|---|---|---|
+| **[EchoAndAura](https://github.com/Ashfak-Hossain/EchoAndAura)** | Event ticketing that never oversells, with a door scanner that works offline | 200 buyers, 100 seats → **0 oversold** |
+| **[shortn](https://github.com/Ashfak-Hossain/shortn)** | A distributed URL shortener in Go that stays fast at the tail | Redirect p99 **172 ms → 11 ms** |
+| **[noOverlap](https://github.com/Ashfak-Hossain/noOverlap)** | Double-booking made impossible by the database schema | 100 concurrent holds → **one 201, ninety-nine 409s** |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ashfak-Hossain/Ashfak-Hossain/output/live-status-dark.svg">
@@ -163,14 +157,7 @@ transaction as the insert, so a crash or restart can neither lose a click nor co
   <a href="https://www.hackerrank.com/evan1234_ek">HackerRank</a>
 </p>
 
-## Hiring?
-
-<a href="https://www.linkedin.com/in/ashfak-evan">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
-    <img alt="A terminal session. A recruiter runs sudo hire ashfak: access granted, offer letter queued with exactly-once delivery and idempotency key you. Then two recruiters book the same interview slot at the same millisecond: one gets 201 Created, the other 409 Conflict, ashfak is already booked, next free slot Mon 11:00." src="assets/terminal-light.svg" width="100%">
-  </picture>
-</a>
+---
 
 <p align="center">
   <a href="https://ashfak.dev"><b>ashfak.dev</b></a> ·
@@ -179,32 +166,3 @@ transaction as the insert, so a crash or restart can neither lose a click nor co
   <a href="https://stackoverflow.com/users/19765322">Stack Overflow</a> ·
   <a href="https://dev.to/berlin">dev.to</a>
 </p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/chaos-dark.svg">
-  <img alt="Chaos drill: a cartoon monkey unplugs api-2, the load balancer opens the circuit and retries on api-3, Kubernetes restarts api-2 and traffic comes back. Requests lost: 0." src="assets/chaos-light.svg" width="100%">
-</picture>
-
-<details>
-<summary><sub>⚠️ do not open in production</sub></summary>
-<br>
-
-```text
-INCIDENT 0001 · the 3 a.m. off-by-one                      severity: personal
-
-impact       1 × Wrong Answer on test 47
-             1 × developer awake until sunrise
-detection    Codeforces, instantly, in red
-root cause   for (int i = 0; i <= n; i++)
-fix          <=  →  <      (one character, six hours)
-lessons      the constraints were in the statement the whole time
-
-action items
-  [x] write the test first
-  [x] read the constraints twice
-  [ ] sleep                                  blocked by: one more contest
-```
-
-<sub>Blameless postmortem. The developer has been forgiven. The array has not.</sub>
-
-</details>
